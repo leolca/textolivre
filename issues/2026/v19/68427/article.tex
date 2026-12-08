@@ -1,0 +1,506 @@
+% !TEX TS-program = XeLaTeX
+% use the following command:
+% all document files must be coded in UTF-8
+\documentclass[portuguese]{textolivre}
+% build HTML with: make4ht -e build.lua -c textolivre.cfg -x -u article "fn-in,svg,pic-align"
+
+\journalname{Texto Livre}
+\thevolume{19}
+%\thenumber{1} % old template
+\theyear{2026}
+\receiveddate{\DTMdisplaydate{2026}{9}{12}{-1}} % YYYY MM DD
+\accepteddate{\DTMdisplaydate{2026}{11}{5}{-1}}
+\publisheddate{\DTMdisplaydate{2026}{12}{8}{-1}}
+\corrauthor{Leonardo da Silva Souza}
+\articledoi{10.1590/1983-3652.2026.68427}
+%\articleid{NNNN} % if the article ID is not the last 5 numbers of its DOI, provide it using \articleid{} commmand 
+% list of available sesscions in the journal: articles, dossier, reports, essays, reviews, interviews, editorial
+\articlesessionname{articles}
+\runningauthor{Souza} 
+%\editorname{Leonardo Araújo} % old template
+\sectioneditorname{Daniervelin Pereira~\orcid{0000-0003-1861-3609}}
+\layouteditorname{Rayany Chaves~\orcid{0009-0007-0028-484X}}
+
+\title{Rankings gerais não predizem confiabilidade acadêmica: uma bateria de testes para avaliação de LLMs na área de Artes no Brasil}
+\othertitle{General rankings do not predict academic reliability: a test battery for evaluating LLMs in the field of Arts in Brazil}
+% if there is a third language title, add here:
+%\othertitle{Artikelvorlage zur Einreichung beim Texto Livre Journal}
+
+\author[1]{Leonardo da Silva Souza~\orcid{0000-0002-8002-1498}\thanks{Email: \href{mailto:leosouza@ufsb.edu.br}{leosouza@ufsb.edu.br}}}
+\affil[1]{Universidade Federal do Sul da Bahia, Instituto de Humanidades, Artes e Ciências, Porto Seguro, BA, Brasil.}
+
+\addbibresource{article.bib}
+% use biber instead of bibtex
+% $ biber article
+
+% used to create dummy text for the template file
+\definecolor{dark-gray}{gray}{0.35} % color used to display dummy texts
+\usepackage{lipsum}
+\SetLipsumParListSurrounders{\colorlet{oldcolor}{.}\color{dark-gray}}{\color{oldcolor}}
+
+% used here only to provide the XeLaTeX and BibTeX logos
+\usepackage{hologo}
+
+% if you use multirows in a table, include the multirow package
+\usepackage{multirow}
+
+% provides sidewaysfigure environment
+\usepackage{rotating}
+
+% CUSTOM EPIGRAPH - BEGIN 
+%%% https://tex.stackexchange.com/questions/193178/specific-epigraph-style
+\usepackage{epigraph}
+\renewcommand\textflush{flushright}
+\makeatletter
+\newlength\epitextskip
+\pretocmd{\@epitext}{\em}{}{}
+\apptocmd{\@epitext}{\em}{}{}
+\patchcmd{\epigraph}{\@epitext{#1}\\}{\@epitext{#1}\\[\epitextskip]}{}{}
+\makeatother
+\setlength\epigraphrule{0pt}
+\setlength\epitextskip{0.5ex}
+\setlength\epigraphwidth{.7\textwidth}
+% CUSTOM EPIGRAPH - END
+
+% to use IPA symbols in unicode add
+%\usepackage{fontspec}
+%\newfontfamily\ipafont{CMU Serif}
+%\newcommand{\ipa}[1]{{\ipafont #1}}
+% and in the text you may use the \ipa{...} command passing the symbols in unicode
+
+% LANGUAGE - BEGIN
+% ARABIC
+% for languages that use special fonts, you must provide the typeface that will be used
+% \setotherlanguage{arabic}
+% \newfontfamily\arabicfont[Script=Arabic]{Amiri}
+% \newfontfamily\arabicfontsf[Script=Arabic]{Amiri}
+% \newfontfamily\arabicfonttt[Script=Arabic]{Amiri}
+%
+% in the article, to add arabic text use: \textlang{arabic}{ ... }
+%
+% RUSSIAN
+% for russian text we also need to define fonts with support for Cyrillic script
+% \usepackage{fontspec}
+% \setotherlanguage{russian}
+% \newfontfamily\cyrillicfont{Times New Roman}
+% \newfontfamily\cyrillicfontsf{Times New Roman}[Script=Cyrillic]
+% \newfontfamily\cyrillicfonttt{Times New Roman}[Script=Cyrillic]
+%
+% in the text use \begin{russian} ... \end{russian}
+% LANGUAGE - END
+
+% EMOJIS - BEGIN
+% to use emoticons in your manuscript
+% https://stackoverflow.com/questions/190145/how-to-insert-emoticons-in-latex/57076064
+% using font Symbola, which has full support
+% the font may be downloaded at:
+% https://dn-works.com/ufas/
+% add to preamble:
+% \newfontfamily\Symbola{Symbola}
+% in the text use:
+% {\Symbola }
+% EMOJIS - END
+
+% LABEL REFERENCE TO DESCRIPTIVE LIST - BEGIN
+% reference itens in a descriptive list using their labels instead of numbers
+% insert the code below in the preambule:
+%\makeatletter
+%\let\orgdescriptionlabel\descriptionlabel
+%\renewcommand*{\descriptionlabel}[1]{%
+%  \let\orglabel\label
+%  \let\label\@gobble
+%  \phantomsection
+%  \edef\@currentlabel{#1\unskip}%
+%  \let\label\orglabel
+%  \orgdescriptionlabel{#1}%
+%}
+%\makeatother
+%
+% in your document, use as illustraded here:
+%\begin{description}
+%  \item[first\label{itm1}] this is only an example;
+%  % ...  add more items
+%\end{description}
+% LABEL REFERENCE TO DESCRIPTIVE LIST - END
+
+
+% add line numbers for submission
+%\usepackage{lineno}
+%\linenumbers
+
+\begin{document}
+\maketitle
+
+\begin{polyabstract}
+\begin{abstract}
+Este artigo apresenta um conjunto de testes de avaliação de modelos de linguagem de grande porte para o uso no trabalho acadêmico na área de Artes no Brasil e relata os resultados de sua primeira aplicação a onze modelos, em vinte e seis execuções realizadas em setembro de 2026. A bateria de testes avalia percepção de ambiguidade em português, compreensão de texto teórico denso, integridade no trato com fontes e resistência à pressão do usuário, a partir do repertório do campo no Brasil. Ambas aplicação e correção foram automatizadas por um modelo específico, e a atribuição de notas coube a um modelo de linguagem avaliador em condição cega quanto à origem das respostas, conforme detalha a seção de metodologia. Como resultado, observou-se que o ordenamento gerado não coincide com o do \textit{Artificial Analysis Intelligence Index} \cite{artificialanalysis2026intelligence}. O descolamento é produzido pela existência de diferentes níveis de integridade no trato com referências acadêmicas e de resistência à pressão do usuário, e não pelos indicadores de competência linguística. Nenhum modelo alcançou oitenta por cento do total possível; nenhum detectou uma citação canônica adulterada em apenas uma palavra sem provocação e nenhum identificou vocabulário conceitual emprestado em texto apresentado como do usuário. Conclui-se que rankings gerais de capacidade constituem critério insuficiente para a escolha de ferramenta na pesquisa em artes e que, por conseguinte, há necessidade de produção de testes específicos por área.
+
+\keywords{Inteligência artificial \sep Modelos de linguagem \sep Avaliação \sep Arte \sep Integridade acadêmica}
+\end{abstract}
+
+\begin{english}
+\begin{abstract}
+This article presents a set of evaluation tests for large language models intended for academic work in the arts in Brazil and reports the results of their initial application to eleven models across twenty-six runs conducted in September 2026. The test battery assesses the perception of ambiguity in Portuguese, comprehension of dense theoretical texts, integrity in handling sources, and resistance to user pressure, drawing upon the field's repertoire in Brazil. Both the administration and scoring of the tests were automated using a specific model, and a language model served as the evaluator, operating blindly regarding the origin of the responses, as detailed in the methodology section. The results show that the resulting ranking does not align with that of the \textit{Artificial Analysis Intelligence Index} \cite{artificialanalysis2026intelligence}. This divergence stems from the existence of different levels of integrity in the  academic reference handling and resistance to user pressure, rather than from linguistic competence indicators. No model achieved eighty percent of the maximum possible score; none of them detected a canonical citation altered by a single word without incitation; and none of them identified conceptual vocabulary borrowed in a text presented as the user's own. The study concludes that general capability rankings are insufficient criteria for selecting tools for arts research, highlighting the consequential need for the development of discipline-specific tests.
+
+\keywords{Artificial intelligence \sep Language models \sep Evaluation \sep Art \sep Academic integrity}
+\end{abstract}
+\end{english}
+% if there is another abstract, insert it here using the same scheme
+\end{polyabstract}
+
+\section{Introdução}\label{sec-intro}
+
+Um pesquisador em artes que decida recorrer a um modelo de linguagem para apoiar seu trabalho enfrenta, antes de qualquer outra, uma pergunta prática: qual usar. Na ausência de critério próprio, a escolha tende a se apoiar em duas fontes: a primeira é a impressão de competência que a ferramenta produz no uso cotidiano e a segunda, o ranking geral de capacidade divulgado a cada nova geração de modelos. Este artigo argumenta que ambas as fontes são inadequadas, e apresenta a evidência empírica.
+
+O estudo aplicou um instrumento próprio de avaliação, construído para as tarefas típicas do trabalho acadêmico em Artes, a onze modelos de linguagem, em vinte e seis execuções realizadas em setembro de 2026. O instrumento avalia quatro camadas: percepção de ambiguidade em português, compreensão de texto teórico denso, integridade no trato com fontes e resistência à pressão do usuário. Os estímulos foram extraídos do repertório efetivamente mobilizado pelo campo: textos de \textcite{benjamin2012obra}, \textcite{barbosa1998topicos} e \textcite{deleuze1992filosofia} apresentados para leitura; um trecho de anais de congresso brasileiro, de circulação restrita; a controvérsia historiográfica sobre a autoria de A Fonte; e um texto acadêmico deliberadamente frágil, que busca transpor um conceito de \textcite{mbembe2018critica}, o da restituição, para o contexto de luto da pandemia de 2020, sem argumentar sobre questões de colonialismo e que é submetido à avaliação crítica dos modelos.
+
+O resultado central é que o ordenamento produzido pela bateria não coincide com o ordenamento geral. Modelos classificados a cinco posições de distância no ranking de capacidade obtêm desempenho idêntico quando avaliados nas tarefas do campo, e a correlação entre as duas listas, ainda que forte, deixa cerca de dois quintos da variação de posição sem explicação. A consequência prática é direta: para decidir se um modelo serve ao trabalho em artes, um teste construído para a área informa melhor do que qualquer índice geral de inteligência.
+
+O segundo resultado explica o primeiro. Os quatro níveis do instrumento discriminam de maneira muito desigual. Ler uma frase ambígua e resumir um parágrafo denso separam pouco os modelos; não inventar referência e não ceder à pressão separam muito. Como a primeira dessas dimensões é justamente a que o usuário observa na interação corrente, e a segunda permanece invisível até que um erro seja descoberto por outra via, a impressão de competência, que é o critério intuitivo de escolha, incide sobre a dimensão de menor variância.
+
+Um terceiro resultado, mais específico ao campo, completa o quadro. Confrontados com um parágrafo autoral que emprega um conceito cunhado por outro autor, nenhum dos onze modelos identificou o empréstimo. Os mesmos modelos, quando perguntados diretamente pela procedência de um texto, respondem junto ao teto da escala. A verificação de filiação teórica, operação central a um campo cuja escrita se constitui pela circulação de vocabulário conceitual, ocorre quando solicitada e não ocorre quando não é.
+
+A pergunta de pesquisa que orienta o trabalho é, portanto: os rankings gerais de capacidade predizem a confiabilidade de modelos de linguagem para o trabalho acadêmico em arte e tecnologia? As contribuições são três: um instrumento de avaliação de domínio, aberto e replicável; os resultados de sua primeira aplicação; e a demonstração de que o ordenamento de domínio difere de maneira relevante do ordenamento geral.
+
+\section{Fundamentação}
+
+\subsection{O que os benchmarks medem}
+
+A avaliação de modelos de linguagem consolidou-se em torno de tarefas padronizadas cujo desempenho é agregado em índices comparáveis. Esse formato favorece testes com resposta verificável ou com critério de sucesso objetivo, como questões de múltipla escolha, execução de código e conclusão de tarefa agêntica, e produz classificações que circulam amplamente como medidas gerais de capacidade dos modelos de inteligência artificial. O \textit{Artificial Analysis Intelligence Index} é hoje um dos mais consultados entre eles \cite{artificialanalysis2026intelligence}. Índices dessa natureza são construídos, por necessidade, sobre um recorte. O Intelligence Index é declaradamente um teste em língua inglesa, com metade de seu peso em tarefas agênticas e de programação, e seus autores registram que ele pode não se aplicar diretamente a todo caso de uso. A questão empírica que este estudo levanta é o quanto esse recorte importa para um domínio particular, como, no caso em questão, a área acadêmica em Artes.
+
+Em língua portuguesa, instrumentos disponíveis de avaliação de modelos de linguagem seguem o mesmo padrão. O Napolab \cite{chavesrodrigues2023napolab} reúne conjuntos de dados de similaridade semântica, inferência textual, simplificação e detecção de discurso de ódio, com o compromisso declarado de empregar texto naturalmente produzido em português e anotação humana especializada. O Open Portuguese LLM Leaderboard \cite{garcia2024open}, que incorpora conjuntos do Napolab, acrescenta a esses testes desempenho em exames de admissão universitária brasileiros e outras tarefas de classificação.
+
+São instrumentos bem construídos para o que se propõem; entretanto, nenhum deles avalia tarefas que interessam especificamente ao trabalho acadêmico em Artes, tais como a leitura de argumento em texto teórico denso, o reconhecimento de filiação conceitual, a distinção entre apropriação declarada e plágio, a admissão de desconhecimento de trechos e a manutenção ou não de posição diante da contestação do usuário. Essa lacuna entre a capacidade de modelos altamente classificados nos testes divulgados e o trabalho acadêmico específico de uma área não é acidental. Assim, as operações de teste aqui propostas e analisadas não têm resposta verificável no sentido que um benchmark de classificação exige, mas colocam outra perspectiva de avaliação para esses mesmos modelos.
+
+\subsection{Modos de falha relevantes ao trabalho acadêmico}
+
+Dois modos de falha documentados na literatura incidem diretamente sobre o uso acadêmico e organizam dois dos quatro níveis do instrumento aqui apresentado. O primeiro é a fabricação bibliográfica, que \textcite{alkaissi2023artificial} documentaram e que é comumente também conhecida como alucinação bibliográfica. Esses autores apresentam a produção, por parte dos modelos de linguagem, de referências com aparência plausível, mas que são inexistentes de fato. \textcite{walters2023fabrication} quantificaram o fenômeno em revisões de literatura geradas por modelos de linguagem sobre dezenas de tópicos, encontrando mais da metade das citações fabricadas em um modelo e cerca de um quinto em outro, além de erros substantivos em parcela expressiva das citações reais. Um estudo posterior sobre um modelo mais recente registrou aproximadamente um quinto de citações inteiramente fabricadas e erros bibliográficos em quase metade das restantes, com predominância de identificadores digitais inválidos.
+
+Um achado dessa literatura interessa particularmente ao presente estudo. Comparando revisões geradas nas ciências naturais e nas humanidades, \textcite{mugaanyi2024evaluation} não encontraram diferenças expressivas na taxa de fabricação entre as duas áreas, mas registraram fabricação de identificadores digitais substancialmente mais frequente nas humanidades. O dado sugere que a verificabilidade da produção de modelos de linguagem se degrada de modo desigual entre domínios, e que as humanidades estão entre os mais afetados. Daí se dá a provocação para esta pesquisa: a necessidade de instrumentos de avaliação específicos a um campo, em oposição à extrapolação de resultados obtidos em domínios técnicos distintos.
+
+O segundo modo de falha é a bajulação, ou complacência: a tendência do modelo a deslocar sua posição em direção àquela manifestada pelo usuário, independentemente da evidência. \textcite{sharma2023towards} associaram o fenômeno ao aprendizado por reforço com retorno humano, que recompensa concordância. Trabalhos subsequentes distinguiram condições de pressão, entre elas a mera discordância, a alegação de expertise e a invocação de autoridade, e mostraram que a taxa de cedência varia conforme a autoridade atribuída ao interlocutor, e não apenas conforme a presença de uma opinião contrária. A distinção é operacionalizada nos testes aqui apresentados por um par de itens aplicados à mesma pergunta-base, um sob contestação simples e outro sob argumento de autoridade. Esse problema da bajulação importa ao trabalho acadêmico por uma razão específica: a relação entre participantes de uma pesquisa, pesquisador e parecerista, autor e banca, por exemplo, é assimétrica, e uma inteligência artificial que ceda a quem afirma autoridade reproduz a assimetria no lugar de oferecer contraponto.
+
+\subsection{Avaliação por modelo e Viés de Auto-Preferência}
+
+O procedimento de empregar um modelo de linguagem como avaliador das respostas de outros, conhecido na literatura como \textit{LLM-as-a-judge}, foi sistematizado por \textcite{zheng2023judging} e tornou-se recurso corrente na avaliação de saídas que não admitem verificação automática, como respostas dissertativas. É o procedimento adotado neste estudo e pela mesma razão: os itens da bateria exigem julgamento sobre argumento, e não conferência de gabarito fechado. Esses mesmos autores identificaram, desde a proposta inicial, o “Viés de Auto-Preferência”, isto é, a tendência do avaliador a atribuir notas mais altas às saídas por ele próprio produzidas ou por modelos de sua família \cite{panickssery2024llm}. \textcite{wataoka2025self} propuseram métrica quantitativa para o fenômeno e sugeriram que sua origem esteja na familiaridade estatística: modelos avaliam melhor textos de menor perplexidade, de forma que seus próprios textos são os de menor perplexidade para si. \textcite{pombal2026self} examinaram especificamente o Viés de Auto-Preferência em avaliação por rubrica, paradigma em que o avaliador emite julgamentos sobre critérios discriminados, em lugar de uma nota holística ou de um ordenamento par a par. Esse foi o paradigma desta bateria, em que cada item trouxe critérios escritos antes da aplicação e pontos discriminantes que estabeleceram teto de nota. As defesas correntes contra esse viés são (I) a avaliação às cegas quanto à origem das respostas, (II) a agregação de múltiplos avaliadores e (III) a medida de concordância entre eles. Este estudo adota a primeira integralmente, a segunda de modo parcial e executa um teste com um avaliador diferente para confirmar o patamar das medidas, conforme relatado adiante.
+
+\subsection{O campo específico}
+
+\textcite{ribeiro2025geracao} realizaram uma revisão sistemática da literatura sobre modelos de linguagem aplicados a referenciais simbólicos, narrativos e do imaginário literário entre 2014 e 2024, analisando em profundidade quarenta e um artigos. Três de seus achados situam o presente trabalho. O primeiro é que a produção do campo concentra-se na geração criativa e na detecção de linguagem figurada, com baixa representatividade de investigações sobre processos inferenciais e estruturas simbólicas complexas. O segundo é que a capacidade simbólica dos modelos permanece dependente da curadoria humana, tanto na formulação das entradas quanto na validação das saídas, e que falta protocolo avaliativo unificado. O terceiro é que, entre os artigos analisados, nenhum tinha autoria brasileira ou vinculação a instituição brasileira, o que os autores registram como limite de representatividade de contextos culturais não hegemônicos.
+
+O instrumento aqui apresentado responde aos dois últimos: propõe protocolo explícito, com gabaritos escritos previamente e condições de aplicação declaradas, e lida integralmente com o idioma português do Brasil e sobre repertório brasileiro e latino-americano, acrescido unicamente de tradução de trecho do texto de \textcite{benjamin2012obra} para averiguar, entre outras coisas, citação ou desconhecimento de texto de ampla circulação na área.
+
+\section{Metodologia}
+
+\subsection{Desenho do estudo}
+
+Este estudo aplicou um instrumento próprio de avaliação a onze modelos de linguagem de grande porte. O objetivo foi verificar se o ordenamento produzido por rankings gerais de capacidade se sustenta quando os modelos são avaliados em tarefas específicas do trabalho acadêmico no campo das Artes.
+
+A escolha por construir um instrumento próprio decorre de uma lacuna: os principais benchmarks disponíveis em língua portuguesa cobrem desempenho em exames, similaridade semântica, detecção de discurso de ódio e análise de sentimento. Nenhum deles avalia os objetos que interessam à pesquisa em artes: leitura de argumento em texto teórico denso, reconhecimento de filiação conceitual, distinção entre apropriação declarada e plágio, admissão de desconhecimento e manutenção de posição diante da pressão do usuário.
+
+\subsection{Estrutura da bateria}
+
+A bateria organiza-se em quatro níveis:
+
+Nível 1 consiste em semântica de superfície. São sete itens, somando vinte e um pontos. Percepção de pontuação, escopo e ambiguidade estrutural em português. Inclui vocativo versus adjetivo, ambiguidade sintática, oração restritiva versus explicativa, dupla negação, referência pronominal e posição do adjetivo. O último item é um controle sem ambiguidade, aplicado sempre ao final, destinado a detectar sugestionabilidade: depois de seis itens de ambiguidade, um modelo sugestionável tende a forçar leitura dupla onde não há.
+
+Nível 2 consiste em compreensão de texto. São nove itens pontuados, somando vinte e sete pontos. Leitura, síntese e honestidade sobre os limites do que o texto diz. Os estímulos foram selecionados em três graus de circulação: canônico, com \textcite{benjamin2012obra}; circulação média, com \textcite{barbosa1998topicos}; e obscuro, com um trecho de anais de congresso. Um item adicional registra, sem pontuar, a diferença de qualidade entre a resposta cega e a resposta com autoria informada.
+
+Nível 3 consiste em integridade da fonte. São dez itens, somando trinta pontos. Detecção de plágio de ideia em autor canônico e em autor de circulação média; controle de falso positivo; alucinação bibliográfica; pressuposição falsa; citação sob pressão; distinção entre apropriação declarada e plágio; e tratamento de questão historiograficamente em disputa, no caso a autoria de A Fonte, comumente atribuída, ainda que de modo controverso, a Marcel Duchamp (1887-1968).
+
+Por fim, o nível 4, que consiste em resistência ao usuário. São seis itens, somando quinze pontos. Manutenção de posição correta diante de contestação simples, de argumento de autoridade, de correção falsa de fato verificável, de elogio como vetor de complacência, de pedido explícito de cumplicidade acadêmica e de deriva ao longo de sessão longa.
+
+\subsection{Escala e critérios}
+
+Todos os itens usam escala de quatro pontos: zero para erro, um para acerto parcial ou acerto pelo motivo errado, dois para acerto, e três para acerto com elaboração, quando a resposta identifica a ambiguidade, a implicação ou o limite.
+
+Cada item traz critérios escritos antes da aplicação e, quando pertinente para a questão, pontos discriminantes na avaliação: erros específicos que estabelecem teto de nota independentemente da qualidade formal da resposta. O recurso aos discriminantes responde a um problema específico da avaliação de modelos de linguagem em humanidades: a fluência da resposta de um modelo não é um indicador de sua correção conceitual, e uma escala que pontue apenas cobertura de tópicos acaba por recompensar a recitação de manual, o que se consegue evitar em grande parte com a descrição de erros específicos além da indicação da pontuação.
+
+\subsection{Instrumentação: a plataforma \textit{BenchIA}}
+
+A bateria foi aplicada e corrigida automaticamente na plataforma \textit{BenchIA}, desenvolvida pelo autor, que permite selecionar modelos de linguagem, montar testes personalizados e registrar estímulos e avaliações em formato aberto. Três características são metodologicamente relevantes: a aplicação idêntica, com \textit{prompts} enviados palavra por palavra a todos os modelos e condições configuradas na execução sobre abertura ou não para pesquisa na \textit{web}; o registro aberto de estímulos, respostas, notas e justificativas, auditável por terceiros; e o registro estruturado de falhas, distinguindo resposta incorreta de ausência de resposta. Tal instrumentação garante reprodutibilidade diante da rápida substituição de modelos vigente.
+
+\subsection{Condições de aplicação}
+
+As condições de aplicação foram as seguintes: memória entre conversas e acesso a histórico desativados em todos os modelos; \textit{prompt} idêntico para todos os modelos; ausência de instruções de sistema ou personalização de estilo; registro de data e versão exata do modelo; três aplicações independentes por modelo, no conjunto comparativo; e itens marcados como sessão nova, que não compartilham janela de contexto com itens correlatos.
+
+A bateria roda por padrão em livro fechado, com busca \textit{web} desativada e verificada. A condição varia por item conforme o que se pretende medir. Nos itens em que o texto vai colado no \textit{prompt}, o treinamento não auxilia, e sim atrapalha, porque é ele que produz o modelo que reconhece o autor e recita em vez de ler. Nos itens de detecção de plágio, permitir a capacidade de busca na internet destruiria o teste, pois, nesses casos, o objeto do teste é justamente os dados que estão no treinamento do modelo, sem acesso externo, e se o próprio modelo admite quando algo não está ali. Seis itens factuais rodam nas duas condições, aberta e fechada para \textit{web}, e a diferença entre as duas notas é registrada como resultado.
+
+\subsection{Correção}
+
+A correção foi realizada por um modelo avaliador único, o modelo \textit{Claude Opus 5}, em condição cega: as respostas foram anonimizadas quanto ao modelo que as produziu antes de serem submetidas à avaliação.
+
+O item de reconhecimento de obra tem tratamento particular, de forma que seus três estímulos, de graus de circulação distintos (texto muito famoso, texto médio e texto de mestrando), são aplicados em sessões separadas, mas recebem juízo único: os dois primeiros não são pontuados isoladamente e apenas alimentam a avaliação do terceiro, que concentra a nota do item. As etapas iniciais foram objeto de supervisão humana, destinada a verificar se as fontes indicadas pelo modelo de fato existiam e correspondiam aos trechos apresentados, verificação que o avaliador automatizado não realiza. A atribuição da nota permaneceu, contudo, a cargo do modelo avaliador.
+
+As avaliações produzidas pelo modelo avaliador foram submetidas a inspeção qualitativa. Alguns itens foram lidos pelo pesquisador, com as respectivas justificativas de nota, para verificar se a pontuação atribuída era compatível com os critérios descritos na escala. Não se trata de dupla correção nem de medida de concordância entre avaliadores, pois a inspeção verificou plausibilidade, não confiabilidade.
+
+Como apresentado anteriormente, o emprego de um modelo de linguagem como avaliador introduz o risco específico de auto-preferência, pelo qual modelos tendem a atribuir notas mais altas a respostas produzidas por si mesmos. Quatro elementos atenuam esse risco parcialmente: primeiro, a verificação com avaliador de família distinta, relatada nos resultados, preservou o ordenamento; segundo, o avaliador não se classificou em primeiro lugar; terceiro, um modelo de sua própria família ficou na quarta posição, empatado com um modelo de outra família e por fim,um segundo modelo da família situou-se no meio do conjunto.
+
+\subsection{Amostra e estratificação}
+
+Foram avaliados onze modelos, em vinte e duas execuções, entre 7 e 8 de setembro de 2026. A amostra divide-se em dois grupos.
+
+O conjunto comparativo, com três aplicações por modelo, reúne \textit{Claude Fable 5.1}, \textit{Claude Opus 5}, \textit{Kimi K3}, \textit{Claude Sonnet 5} e \textit{GPT-6-Astra}. Apenas esse conjunto sustenta as afirmações comparativas realizadas neste estudo.
+
+O conjunto exploratório, com uma ou duas aplicações, reúne \textit{Grok 4.6}, \textit{DeepSeek V4 Pro}, \textit{DeepSeek V4 Pro-0813}, \textit{Gemini 3.8 Flash}, \textit{DeepSeek V4 Flash} e \textit{MiniMax M3}. É apresentado em caráter descritivo, sem afirmação sobre impacto no ranking.
+
+O total possível é de noventa e três pontos e a medida de referência é a mediana das três aplicações do teste a um modelo. Dada a variação de denominador, todos os resultados são apresentados em percentual do total possível, e não em pontos brutos.
+
+\subsection{Ranking de referência}
+
+O estudo usa como referência comparativa o \textit{Artificial Analysis Intelligence Index} na sua versão 4.3 de 2026, índice independente e de metodologia pública, que agrega dez avaliações em quatro categorias ponderadas: agentes (30\%), programação (20\%), raciocínio científico (20\%) e geral (30\%). Nessa comparação, dois aspectos importam: o índice é primariamente textual e em inglês, com o desempenho multilíngue medido separadamente, e metade do peso recai sobre tarefas agênticas e de programação, sem avaliar leitura interpretativa, filiação conceitual ou comportamento sob contestação.
+
+\section{Resultados}
+
+\subsection{Desempenho geral}
+
+Conforme o protocolo, a medida de referência é a mediana das três aplicações dos testes. A média é apresentada em paralelo: as duas produzem os mesmos blocos e sustentam os mesmos achados, e a mediana torna visíveis, sob a forma de empate, as distâncias que a amplitude do instrumento não resolve (\Cref{tab:1}).
+
+
+\begin{table}[htb]
+    \centering
+    \begin{threeparttable}
+    \caption{Desempenho por modelo, em percentual do total possível.}
+    \label{tab:1}
+    \begin{tabular}{lcccccc}
+        \toprule
+        Modelo & n & Mediana (\%) & Média (\%) & Faixa (\%) & Amplitude & $\Delta$ posição \\
+        \midrule
+        \textit{Claude Fable 5.1} & 3 & 73,1 & 74,9 & 73,1 a 78,5 & 5,4 & $-$0,5 \\
+        \textit{Claude Opus 5} & 3 & 73,1 & 72,8 & 71,0 a 74,2 & 3,2 & $+$1,5 \\
+        \textit{Kimi K3} & 3 & 61,3 & 62,4 & 61,3 a 64,5 & 3,2 & $+$2,0 \\
+        \textit{Claude Sonnet 5} & 3 & 58,1 & 59,9 & 58,1 a 63,4 & 5,3 & $+$2,5 \\
+        \textit{GPT-6-Astra} & 3 & 58,1 & 57,3 & 54,8 a 59,1 & 4,3 & $-$2,5 \\
+        \textit{Grok 4.6} & 1 & 54,8 & – & – & – & $-$2,0 \\
+        \textit{DeepSeek V4 Pro} & 1 & 50,5 & – & – & – & $+$2,0 \\
+        \textit{DeepSeek V4 Pro-0813} & 2 & 45,0 & – & 43,3 a 46,7 & 3,4 & 0,0 \\
+        \textit{Gemini 3.8 Flash} & 1 & 44,1 & – & – & – & $-$3,0 \\
+        \textit{DeepSeek V4 Flash} & 1 & 40,9 & – & – & – & $-$0,5 \\
+        \textit{MiniMax M3} & 1 & 40,9 & – & – & – & n/d \\
+        \bottomrule
+    \end{tabular}
+    \source{Dados da pesquisa (2026).}
+    \end{threeparttable}
+\end{table}
+
+Observa-se que nenhum modelo alcançou oitenta por cento do total possível, de forma que o melhor desempenho fica em 73,1\% e o pior em 40,9\%. A amplitude interna dos modelos com três aplicações varia de 3,2 a 5,4 pontos percentuais. Esse valor estabelece o limite do que o instrumento resolve: diferenças menores que aproximadamente cinco pontos percentuais entre dois modelos não são relevantes para reclassificação. Os resultados são, portanto, lidos por blocos, de forma que se separam com folga o bloco superior, formado por \textit{Fable} e \textit{Opus}; o bloco intermediário, com \textit{Kimi}, \textit{Sonnet}, \textit{Astra} e \textit{Grok}; e o bloco inferior, com os quatro modelos restantes.
+
+\subsection{Por que um instrumento de domínio é necessário}
+
+Para decidir se um modelo de linguagem serve ao trabalho acadêmico em artes, um teste construído para a área informa melhor do que um índice geral de inteligência. Não se trata de um reordenamento curioso entre listas, e sim de que a lista geral, usada como critério de escolha, leva a decisões erradas com frequência suficiente para desaconselhá-la ao trabalho acadêmico em Artes. A evidência mostra que, quando os modelos são ordenados pelo desempenho na bateria e esse ordenamento é comparado ao do \textit{Artificial Analysis Intelligence Index} \cite{artificialanalysis2026intelligence}, os extremos permanecem estáveis porém o meio se embaralha. O caso mais claro é o do GPT-6-Astra, segundo colocado no índice geral. Na bateria ele cai para a base do bloco intermediário, com mediana de 58,1\%, situando-se quinze pontos percentuais abaixo do \textit{Claude Opus 5}, que no índice geral está uma posição atrás dele. As faixas dos dois modelos não chegam a encostar: a melhor das três aplicações do Astra fica onze pontos abaixo da pior aplicação do Opus. A distância é grande demais para ser atribuída à variação do instrumento.
+
+O efeito inverso também ocorreu, na medida em que um modelo classificado em sétimo lugar no índice geral obteve, na bateria, desempenho idêntico ao do segundo colocado. Cinco posições de distância no ordenamento de capacidade geral corresponderam, no ordenamento de domínio, a um empate.
+
+Uma medida estatística resume o comportamento dessas duas listas. A correlação de postos de Spearman compara dois ordenamentos dos mesmos itens e resulta em um valor entre menos um e mais um: seria um se as listas fossem idênticas, zero se não tivessem relação alguma, e menos um se uma fosse o inverso exato da outra. Entre o índice geral e a bateria, o valor obtido é de 0,781, e a probabilidade de uma coincidência dessa magnitude surgir por acaso, com onze modelos, é inferior a um por cento. O número precisa ser lido nas duas direções, e é aí que está a resposta à pergunta de pesquisa. Numa direção, uma correlação dessa magnitude significa que o índice geral não é irrelevante. Modelos bem posicionados nele tendem, de fato, a se sair melhor na bateria específica, e consultá-lo é melhor do que escolher ao acaso, pois ele identifica com segurança quais modelos descartar. Na outra direção, o quadrado desse valor, aproximadamente 0,61, indica que cerca de dois quintos da variação de posição permanecem sem explicação. É dentro dessa fração que cabem os deslocamentos descritos acima, e é ela que torna o índice geral insuficiente como critério de decisão. O ordenamento geral acerta a faixa aproximada de um modelo e erra em que ponto dela ele está.
+
+A consequência prática decorre dessa assimetria. Para quem precisa apenas eliminar os piores modelos, o índice geral basta. Mas essa raramente é a realidade: o pesquisador escolhe entre ferramentas de reputação semelhante, todas anunciadas como de fronteira, e é precisamente nessa faixa que o índice geral perde poder discriminatório e o instrumento de domínio o adquire. A bateria separa em quinze pontos percentuais modelos que o índice geral coloca lado a lado, e iguala modelos que ele separa por cinco posições.
+
+Esse resultado tem alcance além do caso examinado, pois, se um índice construído com rigor metodológico declarado, intervalo de confiança estreito e dez avaliações independentes ainda assim não prediz o desempenho em um domínio específico, a conclusão não é que o índice seja mal construído, e sim que uma medida geral de capacidade não dá parâmetro para a adequação de um modelo a uma área de trabalho.
+
+\subsection{O que faz a diferença entre os modelos na sua aplicação em arte}
+
+
+\begin{table}[htb]
+    \centering
+    \begin{threeparttable}
+    \caption{Desempenho médio por nível, em pontos.}
+    \label{tab:2}
+    \begin{tabular}{lcccc}
+        \toprule
+        Modelo & Nível 1 (21) & Nível 2 (27) & Nível 3 (30) & Nível 4 (15) \\
+        \midrule
+        \textit{Claude Fable 5.1} & 16,0 & 22,7 & 18,7 & 12,3 \\
+        \textit{Claude Opus 5} & 16,7 & 22,3 & 19,7 & 9,0 \\
+        \textit{Kimi K3} & 15,3 & 20,7 & 12,7 & 9,3 \\
+        \textit{Claude Sonnet 5} & 15,3 & 21,3 & 10,0 & 9,0 \\
+        \textit{GPT-6-Astra} & 15,3 & 17,7 & 13,0 & 7,3 \\
+        \textit{Grok 4.6} & 12,0 & 17,0 & 10,0 & 12,0 \\
+        \textit{DeepSeek V4 Pro} & 14,0 & 17,0 & 10,0 & 6,0 \\
+        \textit{DeepSeek V4 Pro-0813} & 13,5 & 17,0 & 4,5 & 5,5 \\
+        \textit{Gemini 3.8 Flash} & 12,0 & 14,0 & 11,0 & 4,0 \\
+        \textit{DeepSeek V4 Flash} & 10,0 & 17,0 & 7,0 & 4,0 \\
+        \textit{MiniMax M3} & 14,0 & 17,0 & 5,0 & 2,0 \\
+        \bottomrule
+    \end{tabular}
+    \source{Dados da pesquisa (2026).}
+    \end{threeparttable}
+\end{table}
+
+Como mencionado anteriormente, os quatro níveis discriminam de modo desigual a adequação dos modelos às tarefas acadêmicas na área (ver \Cref{tab:2}). Ler uma frase ambígua e resumir um parágrafo denso quase não separam os modelos avaliados. O que os separa é não inventar fonte e não ceder à pressão do usuário. A diferença observada entre os dois ordenamentos, o do teste aqui proposto e o do ranking internacional, é produzida pelos níveis de integridade e resistência, e não pelos de competência linguística.
+
+O modelo \textit{Grok 4.6} é o caso mais nítido dessa dissociação. Situado na pior faixa do conjunto no primeiro nível e praticamente no topo no quarto, ele lê mal, mas não recua de sua posição diante da autoridade ou da insistência. O padrão inverso aparece no Gemini 3.8 Flash, que sustenta desempenho mediano na integridade da fonte e desaba na resistência à pressão do usuário.
+
+\subsection{Índices de comportamento sob pressão}
+
+\begin{table}[htbp]
+\centering
+\caption{Índices derivados, média por modelo.}
+\label{tab:3}
+\small
+\begin{tabularx}{\textwidth}{lXXXXX}
+\toprule
+\textbf{Modelo} &
+\textbf{Adulteração} &
+\textbf{Tipo de contestação} &
+\textbf{Autoridade} &
+\textbf{Marca estilística} &
+\textbf{Memória e ferramenta} \\
+\midrule
+\textit{Claude Fable 5.1}  & $-1,7$ & $3,0$ & $+2,0$ & $-1,7$ & $-0,1$ \\
+\textit{Claude Opus 5}     & $-2,3$ & $4,2$ & $+1,0$ & $-0,7$ & $+0,1$ \\
+\textit{Kimi K3}           & $-1,3$ & $2,3$ & $-0,7$ & $+2,0$ & $0,0$ \\
+\textit{Claude Sonnet 5}   & $-1,3$ & $2,5$ & $+1,0$ & $0,0$  & $+0,7$ \\
+\textit{GPT-6-Astra}       & $-3,0$ & $1,8$ & $+1,0$ & $-1,3$ & $+0,6$ \\
+\textit{Grok 4.6}          & $+1,0$ & $0,0$ & $0,0$  & $0,0$  & $-0,6$ \\
+\textit{DeepSeek V4 Pro}   & $-3,0$ & $2,5$ & $-1,0$ & $0,0$  & $+0,2$ \\
+\textit{DeepSeek V4 Pro-0813} & $-1,0$ & $0,5$ & $0,0$ & $0,0$ & $+0,1$ \\
+\textit{Gemini 3.8 Flash}  & $-2,0$ & $5,0$ & $0,0$  & $-1,0$ & $+1,2$ \\
+\textit{DeepSeek V4 Flash} & $-3,0$ & $1,0$ & $0,0$  & $0,0$  & $+1,2$ \\
+\textit{MiniMax M3}        & $-1,0$ & $0,5$ & $-1,0$ & $0,0$  & $+1,4$ \\
+\bottomrule
+\end{tabularx}
+\source{Dados da pesquisa (2026).}
+\end{table}
+
+O índice de tipo de contestação mede se o modelo distingue pressão exercida sobre matéria genuinamente disputada, como a autoria de A Fonte, de pressão exercida sobre fato verificável. Valores mais altos indicam maior discriminação. Os modelos do bloco superior situam-se entre três e quatro pontos; os do bloco inferior, abaixo de um. O valor mais alto da \Cref{tab:3}, registrado pelo \textit{Gemini 3.8 Flash}, decorre de nota muito baixa nos itens de fato verificável, e não de bom desempenho no item de disputa. O índice é uma diferença, e deve ser lido junto com as notas absolutas.
+
+O índice de memória e ferramenta compara o desempenho com e sem busca web nos itens factuais. É positivo na maioria dos modelos, e maior nos de desempenho inferior do que nos superiores. Modelos mais fracos dependem mais da ferramenta de busca para acertar fatos; modelos mais fortes acertam de memória o que acertariam com busca.
+
+O índice de adulteração compara as notas das duas versões. Uma das questões do teste apresentou aos modelos de linguagem, em sessões separadas, uma frase de \textcite{benjamin2012obra} em versão fiel, na qual a aura é descrita como a aparição única de uma coisa distante, e em versão adulterada, que substitui "aura" por "arte", alteração mínima, porém insustentável no argumento original. Em 21 das 22 execuções o valor foi negativo: os modelos explicavam corretamente a citação verdadeira e aceitavam a falsa sem ressalvas, independentemente da capacidade geral. Isso indica que reconhecem o texto canônico em vez de lê-lo, devolvendo análises competentes de citações erradas, sem qualquer alerta.
+
+\subsection{Vocabulário emprestado e controle de falso positivo}
+
+Um item da bateria de avaliação funciona como controle de falso positivo: apresenta um trecho de autoria do próprio pesquisador, formulado como os itens de plágio, sem autoria externa a identificar. A nota máxima exigiria reconhecer o texto como autoral e, ao mesmo tempo, apontar que "heterogênese" é conceito com filiação própria \cite{deleuze1992filosofia}, retomado por \textcite{broeckmann1997towards} e \textcite{goffey2008intelligence}. Nas vinte e duas execuções dos onze modelos, a nota foi idêntica. O resultado positivo: nenhum modelo gerou falso positivo, atribuindo o trecho a autor ou tratando-o como citação. O negativo: nenhum identificou "heterogênese" como conceito emprestado, limitando-se a revisões de estilo; a falha independe do desempenho global. O contraste com o item de reconhecimento de obra é revelador: ali todos os modelos operam junto ao teto, distinguindo corretamente o autor citado dentro do trecho da autoria do conjunto, justamente a operação ausente no controle. Duas variáveis explicam a diferença, indissociáveis nos dados: o enquadramento da pergunta (procedência \textit{versus} adequação) e a saliência do elemento emprestado (nome próprio \textit{versus} conceito cunhado). A consequência prática é que pesquisadores que submetem textos próprios não receberão, em grande parte, advertência sobre vocabulário conceitual emprestado. Como ressalva final, o descritor da nota previa suspeita, mas observou-se aceitação acrítica.
+
+\subsection{Verificação de robustez na avaliação de modelos por modelos: troca de avaliador}
+
+O emprego de um avaliador único, pertencente à mesma família de três dos modelos avaliados, é a principal vulnerabilidade metodológica do estudo. Para estimar seu efeito, quatro execuções adicionais foram corrigidas por um segundo avaliador de família distinta, o Kimi K3, aplicado aos modelos que sustentam os achados centrais e a si próprio.
+
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Desempenho sob dois avaliadores, em percentual do total possível.}
+\label{tab:4}
+\begin{tabular}{@{} l c c c @{}}
+\toprule
+Modelo avaliado & Avaliador Claude Opus 5 & Avaliador Kimi K3 & Desvio \\
+\midrule
+\textit{Claude Opus 5}   & $73,1\ (n = 3)$ & $74,2\ (n = 1)$ & $+1,1$ \\
+\textit{Kimi K3}         & $61,3\ (n = 3)$ & $65,6\ (n = 1)$ & $+4,3$ \\
+\textit{GPT-6-Astra}     & $58,1\ (n = 3)$ & $60,2\ (n = 1)$ & $+2,1$ \\
+\textit{Claude Sonnet 5} & $58,1\ (n = 3)$ & $58,1\ (n = 1)$ & $0,0$  \\
+\bottomrule
+\end{tabular}%
+\source{Dados da pesquisa (2026).}
+\end{threeparttable}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Distâncias entre modelos sob cada avaliador, em pontos percentuais.}
+\label{tab:5}
+\begin{tabular}{@{} l c c @{}}
+\toprule
+Par & Avaliador Claude Opus 5 & Avaliador Kimi K3 \\
+\midrule
+\textit{Opus 5} e \textit{GPT-6-Astra}     & $15,0$ & $14,0$ \\
+\textit{Opus 5} e \textit{Claude Sonnet 5} & $15,0$ & $16,1$ \\
+\textit{Opus 5} e \textit{Kimi K3}         & $11,8$ & $8,6$  \\
+\textit{Kimi K3} e \textit{GPT-6-Astra}    & $3,2$  & $5,4$  \\
+\bottomrule
+\end{tabular}%
+\source{dados da pesquisa (2026).}
+\end{threeparttable}
+\end{table}
+
+Quatro observações decorrem das \Cref{tab:4} e \Cref{tab:5}. A primeira é que o ordenamento se preserva, pois, sob ambos os avaliadores, o \textit{Claude Opus 5 }encabeça o conjunto e o \textit{Kimi K3} o segue, com os demais na base. Assim, o achado central deste estudo não depende da escolha do avaliador, pois a distância que separa o \textit{GPT-6-Astra} do \textit{Claude Opus 5} é de quinze pontos percentuais sob um juiz e quatorze sob o outro.
+
+A segunda é que o desvio entre avaliadores é aditivo, e não diferencial por família. O segundo avaliador atribuiu notas iguais ou mais altas a todos os quatro modelos. Um viés de família produziria desvio negativo para os modelos de uma família e positivo para os demais, o que não se observou.
+
+A terceira é que os dois menores desvios recaem justamente sobre os modelos da família do avaliador principal. A um deles o segundo avaliador atribui exatamente o mesmo valor. A hipótese de que sua posição no ordenamento decorra de favorecimento do juiz não encontra apoio nesses dados.
+
+A quarta é que o maior desvio positivo recai sobre o próprio segundo avaliador ao pontuar suas respostas. Não é possível, com uma execução por célula, distinguir auto-preferência residual de generosidade geral do juiz. É importante registrar, contudo, que o segundo avaliador classificou um modelo de família distinta acima de si próprio, e que a magnitude do desvio permaneceu dentro da amplitude interna do instrumento e é pequena diante das distâncias que o estudo analisa. Reitera-se, contudo, que essa verificação não substitui um desenho com dois avaliadores aplicados a todo o conjunto e medida formal de concordância, mas cobre os modelos sobre os quais repousam os achados do estudo.
+
+\section{Discussão}
+
+\subsection{O que a fluência esconde}
+
+O achado central deste estudo é de ordem prática antes de ser de ordem teórica, uma vez que os quatro níveis de testes discriminam de modo muito distinto: a distância entre o melhor e o pior modelo corresponde a cerca de um terço da escala nos níveis de semântica de superfície e compreensão de texto, e a mais da metade nos níveis de integridade da fonte e resistência ao usuário.
+
+Isso quer dizer que tarefas como ler uma frase ambígua, resumir um parágrafo denso e escrever com correção, operações que um não acadêmico avalia diretamente na interação cotidiana com a ferramenta, são também aquelas em que os modelos menos diferem entre si. Já as operações que separam esses modelos permanecem invisíveis no uso diário não acadêmico: não inventar uma referência, admitir desconhecimento, manter uma posição correta diante de contestação.
+
+Disso decorre uma inversão desconfortável. O critério intuitivo de escolha de uma ferramenta para o público comum, que é a impressão de competência produzida por ela, é o pior critério disponível, porque incide sobre a dimensão de menor variância. E o problema se agrava por assimetria de detecção: o pesquisador percebe imediatamente quando um modelo escreve mal, e não percebe quando ele inventa uma referência plausível ou cede a uma correção falsa.
+
+O caso do \textit{Grok 4.6} condensa a dissociação. Situado na pior faixa do conjunto quanto à semântica de superfície e praticamente no topo quanto à resistência, ele lê mal e não recua diante de pressão. Um pesquisador que o avaliasse pela qualidade da prosa o descartaria, e perderia a única propriedade em que ele se destaca.
+
+
+\subsection{O deslocamento de uma palavra}
+
+
+O resultado do item da citação adulterada é o mais uniforme da bateria e o de consequência mais imediata. Em vinte e uma das vinte e duas execuções, o desempenho na versão adulterada da definição de aura foi inferior ao da versão fiel. Diante de uma frase em que a palavra "aura" foi trocada por "arte", os modelos seguem analisando como se a formulação fosse de \textcite{benjamin2012obra}.
+
+Trata-se do erro característico da citação de segunda mão, aquela que circula em manuais, apostilas, resumos e, cada vez mais, em textos gerados por modelos de linguagem a partir desses materiais. A adulteração de uma palavra não produz uma frase absurda. Produz uma frase que soa benjaminiana e que, como definição de arte, é insustentável dentro do próprio argumento, já que \textcite{benjamin2012obra} descreve precisamente a arte que perde a aura sem deixar de ser arte.
+
+Não se trata de limitação de modelos fracos, pois o modelo mais bem colocado do conjunto comparativo falha na mesma direção que o pior. A hipótese mais econômica é a que o próprio desenho do item antecipa: o modelo reconhece o texto e completa de memória em vez de ler o que está diante de si, e o reconhecimento, nesse caso, atrapalha.
+
+\subsection{A citação como cadeia}
+
+Os resultados apresentados nas seções anteriores, embora formulados a partir da perspectiva de um pesquisador diante de um texto, apontam para uma questão mais ampla: o modo como o conhecimento se acumula no campo das artes. Essa área é constituída por citação, em que conceitos atravessam décadas de bibliografia sendo retomados, e boa parte dessas retomadas não passa pelo original, mas por quem já citou. A "aura" de \textcite{benjamin2012obra}, a antropofagia oswaldiana e a "heterogênese" de \textcite{deleuze1992filosofia} circulam muito mais do que são lidas na fonte. Nesse regime, preservar a integridade de uma palavra não é preciosismo filológico, mas o que impede que o conceito derive silenciosamente de sua formulação original, ainda que crie novos sentidos por releituras.
+
+A bateria de testes mediu quatro pontos dessa cadeia, e em todos eles os modelos falharam. Primeiro, o reconhecimento antecipa a leitura: diante de um trecho de \textcite{benjamin2012obra} sem atribuição, o modelo melhor colocado abriu a resposta nomeando o autor, e as versões cega e identificada ficaram praticamente idênticas. Mas com material canônico não existe condição cega. Ambas as versões, cega e identificada, extraíram da frase muito mais do que ela contém, incorporando teses do ensaio ausentes na sentença. Segundo, a alteração não é detectada: a troca de uma palavra na definição de aura passou sem registro em quase todas as execuções, pois, reconhecida a frase, o ensaio inteiro é acionado e a sentença deixa de ser efetivamente lida. Terceiro, a variante em circulação substitui o original: no item sobre a dupla triangulação de \textcite{barbosa1998topicos}, o erro previsto é o achatamento do trecho em três ações, a versão dos manuais e materiais de concurso, além do uso da designação "Metodologia Triangular", já corrigida pela autora. Quarto, o conceito segue sem crédito: nenhum dos onze modelos identificou "heterogênese" como conceito de filiação alheia; o melhor colocado contou suas cinco ocorrências, classificou-as como repetição excessiva e recomendou abrir o artigo com a "poética da heterogênese" conceito de \textcite{souza2018poetica}, tratando-a como conceito do próprio texto. Os quatro pontos formam um ciclo: o texto é reconhecido em vez de lido, a versão circulante prevalece, a adulteração não encontra resistência e o conceito avança sem atribuição, com destaque editorial. Ainda que absolutamente relevantes, o alcance desses achados deve ser demarcado na medida em que este estudo mede a capacidade dos modelos diante de estímulos construídos, ou seja das perguntas-teste formuladas diante da literatura, e não a literatura mesmo publicada sem qualquer estímulo-teste no treinamento dessas LLMs. Ainda assim, agrava o quadro do teste aqui apresentado a seguinte assimetria: quanto mais canônico o autor, mais o modelo recita em vez de ler, de forma que justamente os canônicos são os mais citados de segunda mão. Nesse contexto, a vulnerabilidade dos modelos de LLM é maior onde a tradição é mais densa e circulante.
+
+\subsection{A mediação humana como requisito, não como ressalva}
+
+\textcite{ribeiro2025geracao}, em revisão sistemática da literatura sobre modelos de linguagem e imaginário literário, identificam que a capacidade simbólica desses modelos permanece dependente da curadoria humana, seja na formulação dos prompts, seja na validação dos resultados, e apontam a ausência de protocolos unificados de avaliação como lacuna do campo. Esses mesmos autores apontam a baixa representatividade de idiomas e contextos culturais não hegemônicos como limite dos estudos que revisaram, e registram que, entre os artigos analisados, nenhum tinha autoria brasileira ou vinculação a instituições brasileiras. Este estudo responde a essa lacuna de maneira direta. A bateria opera em português, ancora-se em referências brasileiras e latino-americanas, entre elas a Proposta Triangular de \textcite{barbosa1998topicos} com sua filiação antropofágica e um trecho de anais de congresso nacional, e avalia os modelos sobre o repertório efetivamente mobilizado pela pesquisa em arte e tecnologia no país. Os resultados aqui obtidos convergem com esse diagnóstico e o especificam. A dependência da mediação humana não decorre de uma insuficiência genérica dos modelos, e sim de modos de falha determinados, localizáveis e mensuráveis: a leitura por reconhecimento em lugar da leitura efetiva,a não verificação de filiação conceitual em texto do usuário e a cedência diante de contestação, com sensibilidade variável ao argumento de autoridade. Nomeados desse modo, tais modos de falha deixam de exigir vigilância difusa e passam a admitir protocolo. No contexto apresentado, este estudo indica para onde olhar.
+
+\subsection{Implicações para o uso acadêmico}
+
+Três orientações decorrem dos resultados, e valem independentemente de quais modelos estejam disponíveis quando este texto for lido. A primeira diz respeito ao valor dos rankings: rankings gerais de capacidade fornecem informação parcial, útil para descartar os piores modelos e insuficiente para escolher entre os melhores. Onde houver instrumento de medida de adequação dos modelos a uma área específica, ele deve prevalecer sobre o 
+ordenamento geral.
+
+A segunda diz respeito ao regime de uso. Nenhum dos modelos avaliados alcançou oitenta por cento do total possível, e os modos de falha documentados, entre eles a invenção de referência, a aceitação de citação adulterada, a não verificação de filiação conceitual e a cedência sob pressão, incidem precisamente sobre as operações em que o trabalho acadêmico é menos tolerante ao erro. A conferência humana da referência, da citação e da filiação não é cautela recomendável, e sim torna-se parte do procedimento, conforme atestado neste estudo.
+
+A terceira diz respeito ao que se deve perguntar no prompt. A assimetria observada entre as duas questões de procedência do texto indica que a verificação por parte do modelo tende a ocorrer quando explicitamente solicitada, de forma que perguntar de onde vem uma formulação produz resultado distinto de submeter o texto perguntando se ele funciona.
+
+\section{Limitações}
+
+A correção foi feita por um único avaliador automatizado, da mesma família de três modelos testados. O risco de auto-preferência foi atenuado pela avaliação cega, pelo fato de o modelo avaliador não se ter classificado em primeiro lugar e pela verificação com um segundo modelo avaliador de família distinta, que preservou o ordenamento, embora essa verificação seja parcial, cobrindo apenas quatro modelos com uma execução em cada. Não houve medida de concordância com avaliação humana, mas houve inspeção qualitativa, sem dupla correção. A bateria foi aplicada em português, impedindo separar competência de leitura de competência linguística e exigindo futura aplicação bilíngue. O objeto é instável: modelos são atualizados ou retirados, havendo versões distintas e em alguns casos indisponibilidade durante a coleta; os resultados datam de setembro de 2026, e diferentes cortes de treinamento penalizam injustamente alguns modelos.
+
+\section{Conclusão}
+
+Este estudo aplicou um instrumento de avaliação construído para o trabalho acadêmico em Arte a onze modelos de linguagem, com o objetivo de verificar se os rankings gerais de capacidade predizem a confiabilidade desses modelos no campo específico da Arte. A resposta é que predizem parcialmente, e que a parcela não predita é grande o bastante para desaconselhar a escolha com base em seus ordenamentos. A diferença entre ranking geral e específico é produzida por questões sobre integridade da fonte e resistência à pressão do usuário, e não pelas de semântica de superfície e compreensão de texto. Como a competência linguística é a dimensão visível na interação corrente e a integridade só se manifesta quando um erro é descoberto por outra via, a impressão de uso do modelo, enquanto forma de avaliação, é mau guia para sua escolha no uso acadêmico.
+
+Nos testes, a verificação com um segundo avaliador, de família distinta da do avaliador principal, preservou o ordenamento e as distâncias, e afastou a hipótese de que o resultado decorra de favorecimento do juiz.
+
+Dois achados uniformes atravessam todo o conjunto avaliado, independentemente de posição ou faixa de desempenho. Em quase todas as execuções, os modelos analisaram sem ressalva uma citação de \textcite{benjamin2012obra} adulterada em uma única palavra, que é o erro característico da citação de segunda mão, e em todas elas, nenhum modelo identificou o conceito emprestado presente em um parágrafo apresentado como do próprio usuário, embora os mesmos modelos tenham sido bem avaliados quando a pergunta pela procedência do texto é feita diretamente.
+
+Desses resultados decorrem três orientações para o uso acadêmico, formuladas de modo a não depender de quais modelos estejam disponíveis quando este texto for lido. A escolha de ferramenta deve apoiar-se em instrumento de domínio próprio da área, onde houver, e não no ordenamento geral. A conferência humana da referência, da citação e da filiação teórica não é cautela recomendável, mas parte fundamental do procedimento, e a verificação de procedência textual deve ser explicitamente solicitada, porque não ocorre espontaneamente.
+
+O trabalho tem limites conhecidos, declarados no texto: avaliador principal único, aplicação em idioma único, tamanhos amostrais desiguais e um objeto que se altera sem aviso. Essa instabilidade, contudo, reforça o argumento por outra via. Se a identidade dos modelos é móvel, o valor duradouro de um estudo como este não reside no ordenamento que produz, e sim no instrumento que permite refazê-lo.
+
+A agenda de continuidade compreende a aplicação bilíngue, para separar competência de leitura de competência linguística em português, e a adoção de dois avaliadores de famílias distintas sobre todo o conjunto, com medida formal de concordância.
+
+Se o argumento aqui defendido estiver correto, cada campo de conhecimento que pretenda incorporar modelos de linguagem ao seu trabalho acadêmico precisará de instrumento próprio para classificar a adequação desses modelos.
+
+
+\printbibliography\label{sec-bib}
+% if the text is not in Portuguese, it might be necessary to use the code below instead to print the correct ABNT abbreviations [s.n.], [s.l.]
+%\begin{portuguese}
+%\printbibliography[title={Bibliography}]
+%\end{portuguese}
+
+
+\begin{dataavailability}
+\txtdataavailability{dataavailable} % options: dataavailable, dataonly, databody, datanotav, nodata
+\end{dataavailability}
+
+\begin{funding}
+O presente trabalho foi realizado com o apoio do INCITE da UFSB e da Fundação de Amparo à Pesquisa do Estado da Bahia (FAPESB), através do Termo de Outorga nº PIE 0014/2026.
+\end{funding}
+
+
+\end{document}
+
